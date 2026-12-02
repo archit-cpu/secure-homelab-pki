@@ -141,3 +141,83 @@ Sensitive runtime files must be generated locally.
 Archit Sawant
 
 Cybersecurity | Infrastructure Security | DevSecOps
+
+## Project Screenshots
+
+### 1. Secure Homelab Website
+
+Secure web application deployed behind an Nginx reverse proxy with trusted HTTPS.
+
+![Secure Homelab](screenshots/04-homelab-website.png)
+
+### 2. TLS Security Monitoring Dashboard
+
+Real-time monitoring of HTTPS availability, certificate expiration, endpoint health, and response times.
+
+![Security Monitoring Dashboard](screenshots/18-final-tls-monitoring-dashboard.png)
+
+### 3. Docker Infrastructure
+
+Containerized infrastructure managed using Docker and Portainer.
+
+![Docker Infrastructure](screenshots/06-portainer-dashboard.png)
+
+### 4. Private Certificate Authority
+
+Smallstep PKI initialization with root and intermediate certificate authorities.
+
+![Private PKI](screenshots/07-pki-initialization.png)
+
+### 5. Trusted HTTPS Certificate
+
+Wildcard TLS certificate issued by the private certificate authority.
+
+![TLS Certificate](screenshots/11-tls-certificate-verification.png)
+
+### 6. Security Alert Rules
+
+Automated detection of certificate expiration, HTTPS endpoint failures, and missing monitoring data.
+
+![Security Alerts](screenshots/21-security-alert-rules.png)
+
+### 7. Certificate Expiration Alert
+
+Certificate expiration monitoring with a 24-hour critical alert threshold.
+
+![Certificate Expiration Alert](screenshots/19-certificate-expiration-alert.png)
+
+### 8. Simulated HTTPS Endpoint Failure
+
+Controlled failure simulation demonstrating a reduction in endpoint availability from 100% to 67%.
+
+![Failure Simulation](screenshots/23-dashboard-failure-simulation.png)
+
+### 9. Incident Detection and Recovery
+
+Successful detection and recovery demonstrating Pending, Alerting, and Normal states.
+
+![Incident History](screenshots/24-alert-incident-history.png)
+
+### 10. Certificate Expiration Simulation
+
+Successful detection of simulated certificate expiration risk.
+
+![Certificate Expiration](screenshots/25-certificate-expiration-simulation.png)
+
+### 11. Monitoring Infrastructure Failure
+
+Detection of missing monitoring data during a controlled Blackbox Exporter outage.
+
+![Monitoring Failure](screenshots/26-monitoring-data-missing-simulation.png)
+
+### 12. Automated Certificate Renewal
+
+Successful automated certificate renewal, certificate chain validation, and Nginx reload.
+
+![Automated Renewal](screenshots/27-automated-certificate-renewal-success.png)
+
+### 13. Final Infrastructure Validation
+
+Seven running Docker containers, active certificate renewal timer, and three successfully validated HTTPS endpoints.
+
+![Final Validation](screenshots/28-final-monitoring-validation.png)
