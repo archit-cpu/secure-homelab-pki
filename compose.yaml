@@ -1,0 +1,64 @@
+
+services:
+  webapp:
+    image: nginx:stable-alpine
+    container_name: homelab-webapp
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./configs/web:/usr/share/nginx/html:ro
+    networks:
+      - homelab-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: homelab-grafana
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: "https://grafana.homelab.test"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - homelab-network
+
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: homelab-portainer
+    restart: unless-stopped
+    command: --http-enabled
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer-data:/data
+    networks:
+      - homelab-network
+
+  reverse-proxy:
+    image: nginx:stable-alpine
+    container_name: homelab-reverse-proxy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:443:443"
+    volumes:
+      - ./configs/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certificates:/etc/nginx/certs:ro
+    networks:
+      - homelab-network
+    depends_on:
+      - webapp
+      - grafana
+      - portainer
+
+networks:
+  homelab-network:
+    driver: bridge
+
+volumes:
+  grafana-data:
+  portainer-data:
+

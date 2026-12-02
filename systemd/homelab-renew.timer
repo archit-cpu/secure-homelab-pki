@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly Homelab Certificate Expiration Check
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=homelab-renew.service
+
+[Install]
+WantedBy=timers.target

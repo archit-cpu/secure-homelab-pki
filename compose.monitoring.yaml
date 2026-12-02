@@ -1,0 +1,37 @@
+services:
+  reverse-proxy:
+    networks:
+      homelab-network:
+        aliases:
+          - app.homelab.test
+          - grafana.homelab.test
+          - portainer.homelab.test
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: homelab-prometheus
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - homelab-network
+
+  blackbox:
+    image: prom/blackbox-exporter:latest
+    container_name: homelab-blackbox
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/blackbox/blackbox.yml
+    ports:
+      - "127.0.0.1:9115:9115"
+    volumes:
+      - ./monitoring/blackbox/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+      - ./certificates/root_ca.crt:/etc/blackbox/root_ca.crt:ro
+    networks:
+      - homelab-network
+
+volumes:
+  prometheus-data:

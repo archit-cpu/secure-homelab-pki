@@ -1,0 +1,9 @@
+[Unit]
+Description=Secure Homelab TLS Certificate Renewal
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/homelab-renew-certificates

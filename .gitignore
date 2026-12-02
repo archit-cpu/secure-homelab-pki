@@ -1,0 +1,41 @@
+pki/
+secrets/
+certificates/
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+.env
+password.txt
+
+# Certificates and private keys
+certificates/
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# Credentials and secrets
+.env
+.env.*
+secrets/
+password
+password.txt
+ca.json
+*.bak
+*.bak-*
+*.pretest
+
+# Persistent data
+data/
+db/
+grafana-data/
+portainer-data/
+prometheus-data/
+
+# Temporary files
+*.log
+*.tmp
+.renew.*
